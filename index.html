@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f1eb" />
+    <title>Tone Wheel</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app" aria-label="16ステップ音楽シーケンサー">
+      <header class="topbar">
+        <p class="title">TONE WHEEL</p>
+        <div class="view-toggle" role="group" aria-label="表示モード">
+          <button type="button" data-view="flat" aria-pressed="true">FLAT</button>
+          <button type="button" data-view="cylinder" aria-pressed="false">CYLINDER</button>
+        </div>
+      </header>
+
+      <section class="controls" aria-label="演奏コントロール">
+        <div class="control-group">
+          <button class="round-button" id="pitch-down" aria-label="音域を下げる">−</button>
+          <output id="pitch-value" aria-live="polite">C4</output>
+          <button class="round-button" id="pitch-up" aria-label="音域を上げる">+</button>
+        </div>
+        <div class="control-group tempo-group">
+          <button class="round-button" id="tempo-down" aria-label="テンポを下げる">−</button>
+          <output id="tempo-value" aria-live="polite">120 <small>BPM</small></output>
+          <button class="round-button" id="tempo-up" aria-label="テンポを上げる">+</button>
+        </div>
+        <label class="instrument-select">
+          <select id="instrument" aria-label="音色を選ぶ">
+            <option value="piano">Piano</option>
+            <option value="guitar">Guitar</option>
+            <option value="marimba">Marimba</option>
+          </select>
+        </label>
+        <div class="action-line">
+          <button class="action-button" id="add-dot" type="button" aria-label="ドットを追加" title="ドットを追加">＋</button>
+          <button class="action-button" id="remove-dot" type="button" aria-label="ドットを削除" title="ドットを削除">−</button>
+          <button class="action-button move-button" data-move-count="1" type="button" aria-label="1個のドットを移動">1</button>
+          <button class="action-button move-button" data-move-count="2" type="button" aria-label="2個のドットを移動">2</button>
+          <button class="action-button move-button" data-move-count="3" type="button" aria-label="3個のドットを移動">3</button>
+          <button class="action-button move-button" data-move-count="4" type="button" aria-label="4個のドットを移動">4</button>
+        </div>
+      </section>
+
+      <section class="sequencer" aria-label="音の格子">
+        <div class="scale-label top-label">HIGH</div>
+        <div class="cylinder-stage">
+          <div id="grid" class="grid" role="grid" aria-label="16音 x 16ステップ"></div>
+          <div id="playhead" class="playhead"></div>
+        </div>
+        <div class="scale-label bottom-label">LOW</div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
